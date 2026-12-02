@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Техно­хаб — ноутбуки и принтеры в Оше</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15171b;--bg2:#1e2127;--ink:#f3f4f6;--mute:#9aa2b0;--line:#2e333c;--red:#e5222b;--tag:#ffd23f;--on-red:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f5f7;--bg2:#fff;--ink:#16181d;--mute:#5d6572;--line:#d9dce2;--tag:#ffd23f;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#15171b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3,.logo{font-family:Unbounded,Manrope,sans-serif;line-height:1.1}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo i{background:var(--red);color:var(--on-red);font-style:italic;padding:4px 8px;border-radius:50% 12px 50% 12px;font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav button{background:none;border:0;color:var(--mute);font:600 15px Manrope,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+nav button:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.btn{display:inline-block;background:var(--red);color:var(--on-red);font:800 15px Manrope,sans-serif;padding:13px 22px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:none;border:2px solid var(--line);color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:28px 18px 60px}
+section[hidden]{display:none}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center;padding:18px 0 40px}
+.hero h1{font-size:clamp(34px,7vw,68px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;background:var(--red);color:var(--on-red);padding:0 .15em;border-radius:10px}
+.hero p{color:var(--mute);margin:18px 0 26px;max-width:46ch;font-size:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.laptop{width:100%;filter:drop-shadow(0 24px 30px rgba(0,0,0,.35))}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0 40px}
+.fact{border:1px solid var(--line);background:var(--bg2);border-radius:18px;padding:20px}
+.fact b{display:block;font:800 26px Unbounded,sans-serif}
+.fact span{color:var(--mute);font-size:14px}
+h2{font-size:clamp(24px,4vw,36px);margin:10px 0 18px;font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:none;color:var(--ink);padding:9px 16px;border-radius:999px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{height:150px;display:grid;place-items:center;font-size:64px;background:repeating-linear-gradient(135deg,var(--bg2),var(--bg2) 12px,var(--line) 12px,var(--line) 13px)}
+.card .in{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:16px;font-weight:500}
+.card p{color:var(--mute);font-size:14px;flex:1}
+.tag{align-self:flex-start;background:var(--tag);color:#222;font:800 12px Manrope,sans-serif;padding:3px 9px;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.steps{display:grid;gap:12px;counter-reset:s;margin:20px 0}
+.steps div{counter-increment:s;border-left:4px solid var(--red);background:var(--bg2);padding:16px 18px;border-radius:0 14px 14px 0}
+.steps div::before{content:"Шаг " counter(s) ". ";font-weight:800;color:var(--red)}
+.rev{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px}
+.rev q{font-size:18px;display:block;margin-bottom:10px}
+.rev small{color:var(--mute)}
+.info{display:grid;gap:12px}
+.info a,.info div{display:block;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none}
+.info b{display:block;font-family:Unbounded,sans-serif;font-size:14px;margin-bottom:4px}
+.map{border-radius:18px;min-height:260px;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/36px 36px,var(--bg2);display:grid;place-items:center;text-align:center;padding:20px;border:1px solid var(--line)}
+.map span{font-size:44px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 18px 40px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.logo span{display:none}}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .5s ease both}@keyframes pop{from{opacity:0;transform:translateY(12px)}}.screen-cursor{animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home"><i>ТХ</i><span>Техно­хаб</span></a>
+<nav role="tablist" aria-label="Разделы сайта" id="tabs"></nav>
+</div></header>
+<main>
+
+<section id="home" class="pop">
+<div class="hero">
+<div>
+<h1>Ноутбуки и принтеры <em>с доставкой</em> по всему Кыргызстану</h1>
+<p>Epson, HP, Canon, Pantum и всё для офиса. Берите в розницу или оптом: подберём технику под задачу и бюджет.</p>
+<div class="row"><a class="btn" href="https://wa.me/996506050545" target="_blank" rel="noopener">Написать в WhatsApp</a><button class="btn ghost" data-go="catalog">Смотреть каталог</button></div>
+</div>
+<svg class="laptop" viewBox="0 0 420 300" role="img" aria-label="Ноутбук">
+<rect x="60" y="20" width="300" height="190" rx="14" fill="#2a2e36"/>
+<rect x="72" y="32" width="276" height="166" rx="6" fill="#0e1014"/>
+<rect x="72" y="32" width="276" height="22" rx="6" fill="#e5222b"/>
+<text x="84" y="48" font-family="Unbounded,sans-serif" font-size="11" fill="#fff" font-weight="800">ТЕХНОХАБ // Ош</text>
+<text x="88" y="92" font-family="Manrope,sans-serif" font-size="14" fill="#9aa2b0">В наличии сегодня:</text>
+<text x="88" y="120" font-family="Unbounded,sans-serif" font-size="16" fill="#fff">HP EliteBook</text>
+<text x="88" y="146" font-family="Unbounded,sans-serif" font-size="16" fill="#fff">Epson L3318</text>
+<text x="88" y="172" font-family="Unbounded,sans-serif" font-size="16" fill="#ffd23f">Рассрочка <tspan class="screen-cursor">▌</tspan></text>
+<path d="M20 214h380l-24 40a14 14 0 0 1-12 7H56a14 14 0 0 1-12-7z" fill="#3a3f49"/>
+<rect x="170" y="214" width="80" height="8" rx="4" fill="#23262d"/>
+</svg>
+</div>
+<div class="strip">
+<div class="fact"><b>11,5 тыс.</b><span>подписчиков доверяют нам в Instagram</span></div>
+<div class="fact"><b>Весь КР</b><span>доставка по Кыргызстану</span></div>
+<div class="fact"><b>Опт и розница</b><span>выгодные условия для бизнеса</span></div>
+<div class="fact"><b>Рассрочка</b><span>купите сейчас, платите частями</span></div>
+</div>
+<h2>Что мы продаём</h2>
+<div class="grid" id="homeGrid"></div>
+</section>
+
+<section id="catalog" hidden>
+<h2>Каталог</h2>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<p style="color:var(--mute);margin-top:18px">Актуальные цены и наличие уточняйте в WhatsApp. Нажмите «Спросить цену», и сообщение с названием товара откроется само.</p>
+</section>
+
+<section id="credit" hidden>
+<div class="two">
+<div>
+<h2>Рассрочка на технику</h2>
+<p style="color:var(--mute)">Не хватает суммы сразу? Разделите покупку на части и заберите ноутбук или принтер уже сегодня.</p>
+<div class="steps">
+<div>Выберите товар в каталоге или в магазине.</div>
+<div>Напишите нам в WhatsApp: расскажем условия и срок.</div>
+<div>Оформите рассрочку и заберите технику или закажите доставку.</div>
+</div>
+<a class="btn" id="creditBtn" target="_blank" rel="noopener">Узнать условия</a>
+</div>
+<div class="rev"><q>Брала ноутбук для учёбы, всё объяснили простыми словами и быстро доставили.</q><small>Из отзывов клиентов Техно­хаба</small></div>
+</div>
+</section>
+
+<section id="about" hidden>
+<h2>О магазине</h2>
+<div class="two">
+<div>
+<p style="color:var(--mute);font-size:18px">Техно­хаб — магазин техники в Оше. Мы специализируемся на принтерах Epson, ноутбуках и офисном оборудовании: ламинаторах, резаках для бумаги, расходниках. Продаём в розницу и оптом, отправляем заказы по всему Кыргызстану.</p>
+<div class="steps"><div>Консультация: подберём технику под вашу задачу.</div><div>Проверка: показываем товар перед выдачей.</div><div>Доставка: по Ошу и по всей стране.</div></div>
+</div>
+<div>
+<div class="rev"><q>Видеообзоры и отзывы наших клиентов выходят в Instagram каждую неделю.</q><small>@technohab.kg</small></div>
+<a class="btn ghost" href="https://www.instagram.com/technohab.kg" target="_blank" rel="noopener">Открыть Instagram</a>
+</div>
+</div>
+</section>
+
+<section id="contacts" hidden>
+<h2>Контакты</h2>
+<div class="two">
+<div class="info">
+<a href="https://wa.me/996506050545" target="_blank" rel="noopener"><b>WhatsApp</b>+996 506 050 545</a>
+<a href="https://www.instagram.com/technohab.kg" target="_blank" rel="noopener"><b>Instagram</b>@technohab.kg</a>
+<div><b>Адрес</b>г. Ош, ул. Алымбек Датка, 339</div>
+</div>
+<div class="map"><div><span>📍</span><p><b>Ош, Алымбек Датка, 339</b></p><a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Alymbek+Datka+339+Osh">Открыть на карте</a></div></div>
+</div>
+</section>
+
+</main>
+<footer>© 2026 Техно­хаб, Ош. Принтеры, ноутбуки, доставка по Кыргызстану.</footer>
+<script>
+const WA='https://wa.me/996506050545';
+const pages=[['home','Главная'],['catalog','Каталог'],['credit','Рассрочка'],['about','О нас'],['contacts','Контакты']];
+const cats=['Все','Ноутбуки','Принтеры','Для офиса','Автохолодильники'];
+const items=[
+['Ноутбуки','💻','HP EliteBook','Надёжные бизнес-ноутбуки для работы и учёбы.','Хит'],
+['Ноутбуки','🖥️','Ноутбуки для учёбы','Подберём модель под ваш бюджет.',''],
+['Принтеры','🖨️','Epson L3318','МФУ с системой непрерывной подачи чернил.','Хит'],
+['Принтеры','🖨️','Canon','Принтеры и МФУ для дома и офиса.',''],
+['Принтеры','🖨️','Pantum','Лазерные принтеры с недорогой печатью.',''],
+['Для офиса','🧊','Ламинатор','Ламинирование документов и фото.',''],
+['Для офиса','✂️','Резак для бумаги A4','Ровный рез для бумаги и картона.',''],
+['Автохолодильники','🧊','Alpicool C15','Объём 15 л, охлаждает до −20 °C, питание 12/24/220 В.','Новинка']
+];
+const nav=document.getElementById('tabs');
+pages.forEach(([id,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.id=id;b.setAttribute('role','tab');b.onclick=()=>{location.hash=id};nav.appendChild(b)});
+function show(){let id=location.hash.slice(1);if(!pages.some(p=>p[0]===id))id='home';
+pages.forEach(([p])=>{document.getElementById(p).hidden=p!==id});
+nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+window.scrollTo(0,0)}
+addEventListener('hashchange',show);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+function card(i){const url=WA+'?text='+encodeURIComponent('Здравствуйте! Интересует: '+i[2]+'. Какая цена и есть ли в наличии?');
+return `<div class="card"><div class="pic" aria-hidden="true">${i[1]}</div><div class="in">${i[4]?`<span class="tag">${i[4]}</span>`:''}<h3>${i[2]}</h3><p>${i[3]}</p><a class="btn" href="${url}" target="_blank" rel="noopener">Спросить цену</a></div></div>`}
+function render(c){document.getElementById('grid').innerHTML=items.filter(i=>c==='Все'||i[0]===c).map(card).join('');
+document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.textContent===c))}
+const chips=document.getElementById('chips');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip';b.textContent=c;b.onclick=()=>render(c);chips.appendChild(b)});
+document.getElementById('homeGrid').innerHTML=items.slice(0,4).map(card).join('');
+document.getElementById('creditBtn').href=WA+'?text='+encodeURIComponent('Здравствуйте! Расскажите про рассрочку.');
+render('Все');show();
+</script>
+</body>
+</html>
